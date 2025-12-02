@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal Pencarian Sekolah - Grid Layout">
+    <title>EduSearch - Grid Layout</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } }
+        }
+    </script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="font-sans bg-gray-100 dark:bg-gray-900 min-h-screen transition-colors duration-500">
+    
+    <!-- Header -->
+    <header class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-3 md:py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="flex items-center gap-2 text-lg md:text-xl font-bold text-gray-800 dark:text-white">
+                    <i class="fas fa-graduation-cap text-blue-500"></i>
+                    <span>EduSearch</span>
+                </a>
+                
+                <!-- Desktop Search -->
+                <form id="searchForm" class="hidden md:block flex-1 max-w-xl mx-8 relative" role="search">
+                    <div class="relative" id="searchContainer">
+                        <input 
+                            type="text" 
+                            id="searchInput"
+                            name="q"
+                            class="search-input w-full py-2.5 pl-4 pr-32 text-sm rounded-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white placeholder-gray-500"
+                            placeholder="Search..."
+                            autocomplete="off"
+                        >
+                        <div class="absolute right-12 top-1/2 -translate-y-1/2 flex items-center gap-1">
+                            <button type="button" id="voiceSearchBtn" class="p-1.5 text-gray-400 hover:text-gray-600"><i class="fas fa-microphone text-sm"></i></button>
+                            <button type="button" id="imageSearchBtn" class="p-1.5 text-gray-400 hover:text-gray-600"><i class="fas fa-camera text-sm"></i></button>
+                            <button type="button" id="aiModeBtn" class="ai-mode-btn px-2 py-0.5 text-xs"><i class="fas fa-wand-magic-sparkles"></i></button>
+                        </div>
+                        <button type="submit" class="absolute right-1 top-1/2 -translate-y-1/2 p-2 bg-blue-500 text-white rounded-full"><i class="fas fa-search text-xs"></i></button>
+                    </div>
+                    <div id="suggestions" class="absolute w-full mt-2 bg-white dark:bg-gray-800 rounded-xl shadow-xl overflow-hidden z-10 hidden"></div>
+                </form>
+                
+                <button id="themeToggle" class="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-full transition-colors">
+                    <i class="fas fa-sun text-yellow-500 hidden dark:block"></i>
+                    <i class="fas fa-moon block dark:hidden"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Search -->
+            <form id="searchFormMobile" class="md:hidden mt-3 relative" role="search">
+                <div class="relative">
+                    <input 
+                        type="text" 
+                        id="searchInputMobile"
+                        name="q"
+                        class="search-input w-full py-2.5 pl-4 pr-24 text-sm rounded-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white placeholder-gray-500"
+                        placeholder="Search..."
+                        autocomplete="off"
+                    >
+                    <div class="absolute right-12 top-1/2 -translate-y-1/2 flex items-center gap-0.5">
+                        <button type="button" class="voiceSearchBtn p-1.5 text-gray-400"><i class="fas fa-microphone text-xs"></i></button>
+                        <button type="button" class="aiModeBtn ai-mode-btn px-1.5 py-0.5 text-xs"><i class="fas fa-wand-magic-sparkles"></i></button>
+                    </div>
+                    <button type="submit" class="absolute right-1 top-1/2 -translate-y-1/2 p-2 bg-blue-500 text-white rounded-full"><i class="fas fa-search text-xs"></i></button>
+                </div>
+            </form>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-6 md:py-8">
+        <!-- Welcome Banner -->
+        <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl p-5 md:p-8 mb-6 md:mb-8 text-white" id="banner">
+            <h1 class="text-xl md:text-2xl lg:text-3xl font-bold mb-2">Welcome to EduSearch</h1>
+            <p class="text-blue-100 text-sm md:text-base mb-4">Find everything you need about our school</p>
+            <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-white/20 rounded-full text-xs md:text-sm">Fast Search</span>
+                <span class="px-3 py-1 bg-white/20 rounded-full text-xs md:text-sm">AI Powered</span>
+                <span class="px-3 py-1 bg-white/20 rounded-full text-xs md:text-sm">Always Updated</span>
+            </div>
+        </div>
+        
+        <!-- Quick Access Grid -->
+        <h2 class="text-lg md:text-xl font-bold text-gray-800 dark:text-white mb-4">Quick Access</h2>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4 mb-8" id="quickGrid">
+            <a href="results.html?q=staff%20directory" class="quick-card bg-white dark:bg-gray-800 rounded-xl p-4 md:p-6 text-center shadow-sm hover:shadow-lg transition-all group">
+                <div class="w-12 h-12 md:w-14 md:h-14 mx-auto mb-3 bg-blue-100 dark:bg-blue-900/50 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i class="fas fa-users text-xl md:text-2xl text-blue-500"></i>
+                </div>
+                <h3 class="font-medium text-gray-800 dark:text-white text-sm md:text-base">Staff Directory</h3>
+                <p class="text-xs text-gray-500 mt-1 hidden sm:block">Find our teachers</p>
+            </a>
+            
+            <a href="results.html?q=contact" class="quick-card bg-white dark:bg-gray-800 rounded-xl p-4 md:p-6 text-center shadow-sm hover:shadow-lg transition-all group">
+                <div class="w-12 h-12 md:w-14 md:h-14 mx-auto mb-3 bg-green-100 dark:bg-green-900/50 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i class="fas fa-phone text-xl md:text-2xl text-green-500"></i>
+                </div>
+                <h3 class="font-medium text-gray-800 dark:text-white text-sm md:text-base">Contact</h3>
+                <p class="text-xs text-gray-500 mt-1 hidden sm:block">Get in touch</p>
+            </a>
+            
+            <a href="results.html?q=calendar" class="quick-card bg-white dark:bg-gray-800 rounded-xl p-4 md:p-6 text-center shadow-sm hover:shadow-lg transition-all group">
+                <div class="w-12 h-12 md:w-14 md:h-14 mx-auto mb-3 bg-orange-100 dark:bg-orange-900/50 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i class="fas fa-calendar-alt text-xl md:text-2xl text-orange-500"></i>
+                </div>
+                <h3 class="font-medium text-gray-800 dark:text-white text-sm md:text-base">Calendar</h3>
+                <p class="text-xs text-gray-500 mt-1 hidden sm:block">Important dates</p>
+            </a>
+            
+            <a href="results.html?q=admission" class="quick-card bg-white dark:bg-gray-800 rounded-xl p-4 md:p-6 text-center shadow-sm hover:shadow-lg transition-all group">
+                <div class="w-12 h-12 md:w-14 md:h-14 mx-auto mb-3 bg-pink-100 dark:bg-pink-900/50 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i class="fas fa-user-plus text-xl md:text-2xl text-pink-500"></i>
+                </div>
+                <h3 class="font-medium text-gray-800 dark:text-white text-sm md:text-base">Admissions</h3>
+                <p class="text-xs text-gray-500 mt-1 hidden sm:block">Apply now</p>
+            </a>
+            
+            <a href="results.html?q=policies" class="quick-card bg-white dark:bg-gray-800 rounded-xl p-4 md:p-6 text-center shadow-sm hover:shadow-lg transition-all group">
+                <div class="w-12 h-12 md:w-14 md:h-14 mx-auto mb-3 bg-purple-100 dark:bg-purple-900/50 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i class="fas fa-file-alt text-xl md:text-2xl text-purple-500"></i>
+                </div>
+                <h3 class="font-medium text-gray-800 dark:text-white text-sm md:text-base">Policies</h3>
+                <p class="text-xs text-gray-500 mt-1 hidden sm:block">Rules & guidelines</p>
+            </a>
+            
+            <a href="results.html?q=departments" class="quick-card bg-white dark:bg-gray-800 rounded-xl p-4 md:p-6 text-center shadow-sm hover:shadow-lg transition-all group">
+                <div class="w-12 h-12 md:w-14 md:h-14 mx-auto mb-3 bg-indigo-100 dark:bg-indigo-900/50 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i class="fas fa-building text-xl md:text-2xl text-indigo-500"></i>
+                </div>
+                <h3 class="font-medium text-gray-800 dark:text-white text-sm md:text-base">Departments</h3>
+                <p class="text-xs text-gray-500 mt-1 hidden sm:block">Academic units</p>
+            </a>
+            
+            <a href="results.html?q=exam" class="quick-card bg-white dark:bg-gray-800 rounded-xl p-4 md:p-6 text-center shadow-sm hover:shadow-lg transition-all group">
+                <div class="w-12 h-12 md:w-14 md:h-14 mx-auto mb-3 bg-red-100 dark:bg-red-900/50 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i class="fas fa-pen text-xl md:text-2xl text-red-500"></i>
+                </div>
+                <h3 class="font-medium text-gray-800 dark:text-white text-sm md:text-base">Exams</h3>
+                <p class="text-xs text-gray-500 mt-1 hidden sm:block">Schedule & results</p>
+            </a>
+            
+            <a href="results.html?q=sports" class="quick-card bg-white dark:bg-gray-800 rounded-xl p-4 md:p-6 text-center shadow-sm hover:shadow-lg transition-all group">
+                <div class="w-12 h-12 md:w-14 md:h-14 mx-auto mb-3 bg-teal-100 dark:bg-teal-900/50 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
+                    <i class="fas fa-futbol text-xl md:text-2xl text-teal-500"></i>
+                </div>
+                <h3 class="font-medium text-gray-800 dark:text-white text-sm md:text-base">Sports</h3>
+                <p class="text-xs text-gray-500 mt-1 hidden sm:block">Athletic programs</p>
+            </a>
+        </div>
+        
+        <!-- Layout Switcher -->
+        <div class="text-center py-4 border-t border-gray-200 dark:border-gray-700">
+            <p class="text-gray-500 dark:text-gray-400 text-xs mb-3">Other layouts:</p>
+            <div class="flex flex-wrap justify-center gap-2">
+                <a href="index.html" class="px-3 py-1.5 bg-white dark:bg-gray-800 shadow-sm hover:shadow text-gray-700 dark:text-gray-300 rounded-lg text-xs transition-all">
+                    <i class="fas fa-image mr-1"></i> Hero
+                </a>
+                <a href="index-white.html" class="px-3 py-1.5 bg-white dark:bg-gray-800 shadow-sm hover:shadow text-gray-700 dark:text-gray-300 rounded-lg text-xs transition-all">
+                    <i class="fas fa-square mr-1"></i> Clean
+                </a>
+                <a href="index-minimal.html" class="px-3 py-1.5 bg-white dark:bg-gray-800 shadow-sm hover:shadow text-gray-700 dark:text-gray-300 rounded-lg text-xs transition-all">
+                    <i class="fas fa-minus mr-1"></i> Minimal
+                </a>
+                <a href="index-sidebar.html" class="px-3 py-1.5 bg-white dark:bg-gray-800 shadow-sm hover:shadow text-gray-700 dark:text-gray-300 rounded-lg text-xs transition-all">
+                    <i class="fas fa-columns mr-1"></i> Sidebar
+                </a>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="py-4 md:py-6 text-center text-gray-500 dark:text-gray-400 text-xs md:text-sm">
+        <p>&copy; 2025 EduSearch Portal. All rights reserved.</p>
+    </footer>
+    
+    <!-- Modals -->
+    <div id="voiceModal" class="voice-modal">
+        <div class="voice-modal-content bg-white dark:bg-gray-800 rounded-2xl p-6 max-w-sm w-11/12 text-center">
+            <div class="voice-icon-pulse inline-flex items-center justify-center w-20 h-20 bg-blue-100 dark:bg-blue-900/50 rounded-full mb-4">
+                <i class="fas fa-microphone text-3xl text-blue-500"></i>
+            </div>
+            <h3 class="text-lg font-semibold text-gray-800 dark:text-white mb-2" id="voiceStatus">Listening...</h3>
+            <p class="text-gray-500 text-sm mb-4" id="voiceText"></p>
+            <button onclick="closeVoiceSearch()" class="text-gray-500 hover:text-gray-700">Cancel</button>
+        </div>
+    </div>
+    
+    <div id="imageModal" class="image-modal">
+        <div class="image-modal-content bg-white dark:bg-gray-800 rounded-2xl p-5 max-w-md w-11/12">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Image Search</h3>
+                <button onclick="closeImageSearch()" class="text-gray-500"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="upload-area p-8 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl text-center cursor-pointer" onclick="document.getElementById('imageInput').click()">
+                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-3"></i>
+                <p class="text-gray-600 dark:text-gray-400 text-sm">Click to upload image</p>
+            </div>
+            <input type="file" id="imageInput" accept="image/*" class="hidden">
+        </div>
+    </div>
+    
+    <script src="assets/js/scripts.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile search form handling
+            const mobileForm = document.getElementById('searchFormMobile');
+            const mobileInput = document.getElementById('searchInputMobile');
+            
+            mobileForm?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const query = mobileInput.value.trim();
+                if (query) {
+                    window.location.href = `results.html?q=${encodeURIComponent(query)}`;
+                }
+            });
+            
+            // GSAP animations
+            gsap.from('#banner', { y: 30, opacity: 0, duration: 0.6 });
+            gsap.from('.quick-card', { y: 20, opacity: 0, duration: 0.4, stagger: 0.05, delay: 0.3 });
+        });
+    </script>
+</body>
+</html>
