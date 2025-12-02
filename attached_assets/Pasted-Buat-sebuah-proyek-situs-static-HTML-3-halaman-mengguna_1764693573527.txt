@@ -1,0 +1,57 @@
+Buat sebuah proyek situs *static HTML* (3 halaman) menggunakan Tailwind CSS via CDN. Buat file berikut dan isi dengan kode kerja lengkap (HTML + CSS + JS minimal, semua file): index.html, index-white.html, results.html, assets/ (gambar placeholder), scripts.js. Jangan pakai build tools — murni static.
+
+Spesifikasi detail:
+1. Umum
+   - Gunakan Tailwind via CDN (pakai `<script src="https://cdn.tailwindcss.com"></script>`).
+   - Semua halaman harus responsif dan mobile-first.
+   - Sertakan meta tag viewport dan judul halaman.
+   - Sertakan komentar ringkas di bagian kode yang penting.
+
+2. Halaman: index.html (hero background)
+   - Tampilan: full-screen hero dengan gambar siswa (gunakan URL placeholder Unsplash atau `https://source.unsplash.com/featured/?students,school`) sebagai background dengan overlay gelap tipis.
+   - Di tengah hero: logo sederhana (text), search bar besar (input) dan tombol search (icon).
+   - Di bawah search bar: **quick-access shortcuts** (5 tombol/link): Staff Directory, Contact, Policies, Calendars, Departments.
+   - Search bar harus fokusable; tekan Enter mem-redirect ke `results.html?q=...`.
+   - Tampilkan hint teks kecil: "Try: admission, timetable, principal contact".
+   - Pastikan kontras teks cukup dan ada `aria-label` untuk input.
+
+3. Halaman: index-white.html (clean white background)
+   - Layout mirip index.html tapi dengan background putih dan card centered.
+   - Sertakan quick-access shortcut sama.
+   - Tambahkan area "recent searches" statis (contoh 3 kata kunci).
+
+4. Halaman: results.html (search results)
+   - Jika ada query string `?q=...`, tampilkan kata kunci di atas ("Search results for '...'" ).
+   - Render daftar 6 hasil palsu (title, URL, short snippet). Tampilkan style mirip Google: title biru (link), URL hijau kecil di atas/ bawah title, snippet teks.
+   - Sertakan pagination sederhana (Prev / 1 / 2 / Next) — hanya tampilan (no backend).
+   - Beri tanda highlight pada kata kunci pada snippet (wrap `<mark>`).
+
+5. Interaksi JavaScript (scripts.js)
+   - Ambil query dari input dan redirect ke `results.html?q=...` saat submit/Enter.
+   - Di results.html, baca query string dan render kata kunci serta highlight kata kunci di snippet.
+   - Fitur saran sederhana: ketika mengetik di search bar, tampilkan 4 suggestion statis (keyboard navigable with ArrowUp/ArrowDown + Enter).
+   - Fokus styling: tambahkan outline custom untuk accessibility saat keyboard focus.
+
+6. Aksesibilitas & SEO ringan
+   - Semua input ada `label` atau `aria-label`.
+   - Gunakan semantic HTML: `<header>`, `<main>`, `<nav>`, `<footer>`.
+   - Gunakan `role="button"` pada quick shortcuts jika pakai div/span.
+   - Tambahkan meta description di tiap halaman.
+
+7. File structure & komentar
+   - Buat file `index.html`, `index-white.html`, `results.html`, `scripts.js`.
+   - Di tiap file sertakan komentar singkat cara test (contoh: "Type 'admission' and press Enter").
+   - Sertakan placeholder image via Unsplash (no upload required).
+
+8. Desain visual singkat
+   - Tipografi: gunakan Tailwind default; gunakan sizing besar untuk search bar (eg. `text-2xl` desktop).
+   - Spacing dan whitespace penting.
+   - Warna link hasil: gunakan kelas Tailwind agar mirip Google (title link terlihat jelas).
+   - Tombol quick links: gunakan pill buttons kecil.
+
+9. Output: berikan seluruh kode HTML dan JS lengkap sehingga saya bisa langsung preview di Replit. Sertakan juga instruksi singkat di README (bagaimana test: open index.html, ketik cari, tekan Enter).
+
+Tambahan: sertakan contoh isi 6 hasil pencarian di results.html (judul, url, snippet) yang relevan untuk website sekolah (mis. "School Calendar 2025", "Admissions - How to Apply", "Staff Directory - Teachers", dsb).
+
+---  
+Buatkan kodenya sekarang, lengkap, dan pastikan saat saya klik tombol Search atau tekan Enter di search bar, saya diarahkan ke `results.html?q=...` dan hasil menampilkan query saya (highlight).
