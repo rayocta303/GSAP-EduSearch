@@ -1,0 +1,202 @@
+{
+  "results": [
+    {
+      "id": 1,
+      "title": "School Calendar 2025 - Important Dates & Events",
+      "url": "www.edusearch.edu/calendar/2025",
+      "snippet": "View our comprehensive school calendar for 2025. Includes admission deadlines, exam schedules, holidays, parent-teacher meetings, and special events throughout the academic year.",
+      "category": "calendar",
+      "tags": ["calendar", "dates", "events", "schedule", "2025", "holidays"]
+    },
+    {
+      "id": 2,
+      "title": "Admissions - How to Apply | EduSearch Portal",
+      "url": "www.edusearch.edu/admissions/apply",
+      "snippet": "Complete guide to admission process. Learn about requirements, important documents, admission fees, interview process, and key dates for new student enrollment.",
+      "category": "admissions",
+      "tags": ["admission", "apply", "enrollment", "requirements", "registration"]
+    },
+    {
+      "id": 3,
+      "title": "Staff Directory - Meet Our Teachers & Faculty",
+      "url": "www.edusearch.edu/staff-directory",
+      "snippet": "Browse our complete staff directory. Find contact information for teachers, department heads, administrative staff, counselors, and school leadership team.",
+      "category": "staff",
+      "tags": ["staff", "teachers", "faculty", "directory", "contact", "principal"]
+    },
+    {
+      "id": 4,
+      "title": "Academic Policies & Student Handbook",
+      "url": "www.edusearch.edu/policies/academic",
+      "snippet": "Access our academic policies including grading system, attendance requirements, examination rules, academic integrity policies, and student code of conduct.",
+      "category": "policies",
+      "tags": ["policies", "rules", "handbook", "academic", "grading", "attendance"]
+    },
+    {
+      "id": 5,
+      "title": "Contact Principal - Office Hours & Email",
+      "url": "www.edusearch.edu/contact/principal",
+      "snippet": "Get in touch with our Principal. Office hours: Monday-Friday 8AM-4PM. Schedule appointments, submit inquiries, or contact for urgent matters.",
+      "category": "contact",
+      "tags": ["contact", "principal", "office", "email", "phone", "appointment"]
+    },
+    {
+      "id": 6,
+      "title": "Departments - Science, Arts, Sports & More",
+      "url": "www.edusearch.edu/departments",
+      "snippet": "Explore our academic departments including Science, Mathematics, Languages, Arts, Physical Education, and extracurricular activities. Each department overview with faculty contacts.",
+      "category": "departments",
+      "tags": ["departments", "science", "arts", "sports", "mathematics", "languages"]
+    },
+    {
+      "id": 7,
+      "title": "Timetable & Class Schedule 2025",
+      "url": "www.edusearch.edu/timetable",
+      "snippet": "View the complete class timetable for all grades. Download printable schedules, check room assignments, and see teacher allocations for each period.",
+      "category": "schedule",
+      "tags": ["timetable", "schedule", "classes", "periods", "rooms"]
+    },
+    {
+      "id": 8,
+      "title": "Fee Structure & Payment Options",
+      "url": "www.edusearch.edu/fees",
+      "snippet": "Complete fee structure for all grades. Learn about tuition fees, activity fees, payment plans, scholarship opportunities, and online payment options.",
+      "category": "fees",
+      "tags": ["fees", "payment", "tuition", "scholarship", "financial"]
+    },
+    {
+      "id": 9,
+      "title": "Exam Schedule & Results Portal",
+      "url": "www.edusearch.edu/exams",
+      "snippet": "Access exam schedules, view results, and download report cards. Information about midterm exams, final exams, and standardized testing dates.",
+      "category": "exams",
+      "tags": ["exam", "results", "tests", "grades", "report", "midterm", "final"]
+    },
+    {
+      "id": 10,
+      "title": "Extracurricular Activities & Clubs",
+      "url": "www.edusearch.edu/activities",
+      "snippet": "Discover our wide range of extracurricular activities. Join clubs like debate, robotics, music, drama, and sports teams. Registration and schedule information.",
+      "category": "activities",
+      "tags": ["activities", "clubs", "sports", "music", "drama", "robotics"]
+    },
+    {
+      "id": 11,
+      "title": "Library Resources & Online Database",
+      "url": "www.edusearch.edu/library",
+      "snippet": "Access our digital library resources. Browse e-books, research databases, journals, and educational materials. Library hours and borrowing policies.",
+      "category": "library",
+      "tags": ["library", "books", "resources", "database", "research", "ebooks"]
+    },
+    {
+      "id": 12,
+      "title": "Transportation & Bus Routes",
+      "url": "www.edusearch.edu/transport",
+      "snippet": "School bus service information. View bus routes, pickup/drop-off timings, registration process, and safety guidelines for student transportation.",
+      "category": "transport",
+      "tags": ["transport", "bus", "routes", "pickup", "safety"]
+    },
+    {
+      "id": 13,
+      "title": "Parent Portal - Login & Registration",
+      "url": "www.edusearch.edu/parent-portal",
+      "snippet": "Access the parent portal to view your child's progress, attendance, grades, and communicate with teachers. First-time registration guide included.",
+      "category": "portal",
+      "tags": ["parent", "portal", "login", "grades", "attendance", "progress"]
+    },
+    {
+      "id": 14,
+      "title": "Cafeteria Menu & Nutrition Information",
+      "url": "www.edusearch.edu/cafeteria",
+      "snippet": "Weekly cafeteria menu with nutritional information. Special dietary options, meal plans, and food allergy accommodations available.",
+      "category": "cafeteria",
+      "tags": ["cafeteria", "menu", "food", "lunch", "nutrition", "meals"]
+    },
+    {
+      "id": 15,
+      "title": "Health Services & School Nurse",
+      "url": "www.edusearch.edu/health",
+      "snippet": "School health services information. Contact our school nurse, learn about vaccination requirements, medication policies, and emergency procedures.",
+      "category": "health",
+      "tags": ["health", "nurse", "medical", "vaccination", "emergency"]
+    },
+    {
+      "id": 16,
+      "title": "Uniform & Dress Code Policy",
+      "url": "www.edusearch.edu/uniform",
+      "snippet": "Complete uniform guidelines and dress code policy. Where to purchase uniforms, acceptable variations, and special event dress requirements.",
+      "category": "uniform",
+      "tags": ["uniform", "dress code", "clothing", "guidelines"]
+    },
+    {
+      "id": 17,
+      "title": "Sports Programs & Athletic Events",
+      "url": "www.edusearch.edu/sports",
+      "snippet": "Explore our sports programs including basketball, soccer, swimming, and track & field. Game schedules, tryout information, and athletic achievements.",
+      "category": "sports",
+      "tags": ["sports", "athletics", "games", "basketball", "soccer", "swimming"]
+    },
+    {
+      "id": 18,
+      "title": "Technology & Computer Lab Resources",
+      "url": "www.edusearch.edu/technology",
+      "snippet": "Information about school technology resources. Computer lab hours, device lending program, internet usage policy, and technical support contacts.",
+      "category": "technology",
+      "tags": ["technology", "computer", "internet", "devices", "lab"]
+    }
+  ],
+  "suggestions": [
+    "admission requirements",
+    "school calendar 2025",
+    "principal contact",
+    "staff directory",
+    "academic policies",
+    "timetable",
+    "departments",
+    "fee structure",
+    "exam schedule",
+    "extracurricular activities",
+    "library resources",
+    "bus routes",
+    "parent portal",
+    "cafeteria menu",
+    "health services",
+    "uniform policy",
+    "sports programs"
+  ],
+  "quickLinks": [
+    {
+      "id": "staff",
+      "label": "Staff Directory",
+      "icon": "fa-users",
+      "query": "staff directory"
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "icon": "fa-phone",
+      "query": "contact"
+    },
+    {
+      "id": "policies",
+      "label": "Policies",
+      "icon": "fa-file-alt",
+      "query": "policies"
+    },
+    {
+      "id": "calendar",
+      "label": "Calendars",
+      "icon": "fa-calendar-alt",
+      "query": "calendar"
+    },
+    {
+      "id": "departments",
+      "label": "Departments",
+      "icon": "fa-building",
+      "query": "departments"
+    }
+  ],
+  "pagination": {
+    "itemsPerPage": 6
+  }
+}
