@@ -51,31 +51,48 @@
             <!-- Search Form -->
             <form id="searchForm" class="relative mb-8" role="search">
                 <div class="relative" id="searchContainer">
+                    <!-- Search Icon (Left) -->
+                    <div class="absolute left-0 top-1/2 -translate-y-1/2">
+                        <i class="fas fa-search text-gray-400 text-sm md:text-base"></i>
+                    </div>
+                    
                     <input 
                         type="text" 
                         id="searchInput"
                         name="q"
-                        class="search-input w-full py-3 md:py-4 px-4 md:px-5 pr-28 md:pr-36 text-base md:text-lg border-b-2 border-gray-200 dark:border-gray-700 bg-transparent text-gray-800 dark:text-white placeholder-gray-400 focus:border-blue-500 dark:focus:border-blue-400 transition-colors"
+                        class="search-input w-full py-3 md:py-4 pl-7 md:pl-8 pr-32 md:pr-44 text-base md:text-lg border-b-2 border-gray-200 dark:border-gray-700 bg-transparent text-gray-800 dark:text-white placeholder-gray-400 focus:border-blue-500 dark:focus:border-blue-400 transition-colors"
                         placeholder="What are you looking for?"
                         autocomplete="off"
                     >
                     
-                    <!-- Search Icons -->
-                    <div class="absolute right-10 md:right-12 top-1/2 -translate-y-1/2 flex items-center gap-1 md:gap-2">
-                        <button type="button" id="voiceSearchBtn" class="p-1.5 md:p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors" aria-label="Voice search">
-                            <i class="fas fa-microphone text-sm md:text-base"></i>
+                    <!-- Search Icons (Right) -->
+                    <div class="search-icons absolute right-3 md:right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 md:gap-2">
+                        <button 
+                            type="button" 
+                            id="voiceSearchBtn"
+                            class="search-icon-btn p-1.5 md:p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                            aria-label="Voice search"
+                        >
+                            <i class="fas fa-microphone text-gray-500 dark:text-gray-400 text-sm md:text-base"></i>
                         </button>
-                        <button type="button" id="imageSearchBtn" class="p-1.5 md:p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors" aria-label="Image search">
-                            <i class="fas fa-camera text-sm md:text-base"></i>
+                        <button 
+                            type="button" 
+                            id="imageSearchBtn"
+                            class="search-icon-btn p-1.5 md:p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                            aria-label="Image search"
+                        >
+                            <i class="fas fa-camera text-gray-500 dark:text-gray-400 text-sm md:text-base"></i>
                         </button>
-                        <button type="button" id="aiModeBtn" class="ai-mode-btn px-2 py-1 text-xs border-0 text-gray-400 hover:text-blue-500" aria-label="AI mode">
+                        <button 
+                            type="button" 
+                            id="aiModeBtn"
+                            class="ai-mode-btn ml-1 flex items-center gap-1 md:gap-1.5 px-2.5 md:px-3 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-medium border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-blue-500 hover:text-blue-500 transition-all"
+                            aria-label="Toggle AI mode"
+                        >
                             <i class="fas fa-wand-magic-sparkles"></i>
+                            <span class="hidden sm:inline">AI</span>
                         </button>
                     </div>
-                    
-                    <button type="submit" class="absolute right-0 top-1/2 -translate-y-1/2 p-2 md:p-3 text-gray-600 dark:text-gray-400 hover:text-blue-500 transition-colors" aria-label="Search">
-                        <i class="fas fa-arrow-right text-sm md:text-base"></i>
-                    </button>
                 </div>
                 
                 <!-- Suggestions -->
