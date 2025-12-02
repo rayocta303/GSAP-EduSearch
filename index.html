@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal Pencarian Sekolah - Temukan informasi sekolah dengan cepat dan mudah">
+    <title>School Search Portal - Home</title>
+    
+    <!-- Tailwind CSS via CDN with dark mode support -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            light: '#3b82f6',
+                            dark: '#60a5fa'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)), 
+                              url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .dark .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), 
+                              url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1920&q=80');
+        }
+        
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+        }
+        
+        .dark .search-input:focus {
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.5);
+        }
+        
+        .suggestion-item.active {
+            background-color: #e5e7eb;
+        }
+        
+        .dark .suggestion-item.active {
+            background-color: #374151;
+        }
+        
+        .pill-btn {
+            transition: all 0.3s ease;
+        }
+        
+        .theme-toggle {
+            transition: transform 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            transform: rotate(15deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-500">
+    <!-- 
+        TEST INSTRUCTIONS:
+        1. Type 'admission' in search bar and press Enter
+        2. Use arrow keys to navigate suggestions
+        3. Click theme toggle (sun/moon icon) to switch dark/light mode
+        4. Click quick access buttons to navigate
+    -->
+    
+    <!-- Theme Toggle Button - Fixed Position -->
+    <button 
+        id="themeToggle" 
+        class="theme-toggle fixed top-4 right-4 z-50 p-3 rounded-full bg-white/90 dark:bg-gray-800/90 shadow-lg backdrop-blur-sm hover:scale-110 transition-transform"
+        aria-label="Toggle dark/light mode"
+    >
+        <!-- Sun Icon (shown in dark mode) -->
+        <svg id="sunIcon" class="w-6 h-6 text-yellow-500 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+        </svg>
+        <!-- Moon Icon (shown in light mode) -->
+        <svg id="moonIcon" class="w-6 h-6 text-gray-700 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+        </svg>
+    </button>
+
+    <!-- Main Hero Section -->
+    <main class="hero-bg min-h-screen flex flex-col items-center justify-center px-4 py-8">
+        <div class="w-full max-w-2xl text-center">
+            
+            <!-- Logo -->
+            <header class="mb-8" id="logo">
+                <h1 class="text-4xl md:text-5xl font-bold text-white mb-2 tracking-tight">
+                    🎓 EduSearch
+                </h1>
+                <p class="text-gray-200 text-lg">Portal Pencarian Sekolah</p>
+            </header>
+            
+            <!-- Search Form -->
+            <form id="searchForm" class="relative mb-6" role="search">
+                <div class="relative" id="searchContainer">
+                    <label for="searchInput" class="sr-only">Cari informasi sekolah</label>
+                    <input 
+                        type="text" 
+                        id="searchInput"
+                        name="q"
+                        class="search-input w-full py-4 px-6 pr-14 text-lg md:text-xl rounded-full bg-white dark:bg-gray-800 text-gray-800 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 shadow-2xl transition-all duration-300"
+                        placeholder="Cari informasi sekolah..."
+                        autocomplete="off"
+                        aria-label="Masukkan kata kunci pencarian"
+                    >
+                    <button 
+                        type="submit" 
+                        class="absolute right-2 top-1/2 -translate-y-1/2 p-3 bg-blue-500 hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700 text-white rounded-full transition-colors duration-300"
+                        aria-label="Cari"
+                    >
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </button>
+                </div>
+                
+                <!-- Suggestions Dropdown -->
+                <div 
+                    id="suggestions" 
+                    class="absolute w-full mt-2 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden z-10 hidden"
+                    role="listbox"
+                    aria-label="Search suggestions"
+                >
+                </div>
+            </form>
+            
+            <!-- Search Hint -->
+            <p class="text-gray-300 text-sm mb-8 opacity-0" id="searchHint">
+                💡 Coba: <span class="font-medium">admission</span>, <span class="font-medium">timetable</span>, <span class="font-medium">principal contact</span>
+            </p>
+            
+            <!-- Quick Access Shortcuts -->
+            <nav class="flex flex-wrap justify-center gap-3" id="quickLinks" aria-label="Quick access links">
+                <a href="results.html?q=staff%20directory" class="pill-btn px-5 py-2.5 bg-white/20 hover:bg-white/30 dark:bg-gray-700/50 dark:hover:bg-gray-700/70 text-white rounded-full text-sm font-medium backdrop-blur-sm transition-all duration-300 hover:scale-105" role="button">
+                    👥 Staff Directory
+                </a>
+                <a href="results.html?q=contact" class="pill-btn px-5 py-2.5 bg-white/20 hover:bg-white/30 dark:bg-gray-700/50 dark:hover:bg-gray-700/70 text-white rounded-full text-sm font-medium backdrop-blur-sm transition-all duration-300 hover:scale-105" role="button">
+                    📞 Contact
+                </a>
+                <a href="results.html?q=policies" class="pill-btn px-5 py-2.5 bg-white/20 hover:bg-white/30 dark:bg-gray-700/50 dark:hover:bg-gray-700/70 text-white rounded-full text-sm font-medium backdrop-blur-sm transition-all duration-300 hover:scale-105" role="button">
+                    📋 Policies
+                </a>
+                <a href="results.html?q=calendar" class="pill-btn px-5 py-2.5 bg-white/20 hover:bg-white/30 dark:bg-gray-700/50 dark:hover:bg-gray-700/70 text-white rounded-full text-sm font-medium backdrop-blur-sm transition-all duration-300 hover:scale-105" role="button">
+                    📅 Calendars
+                </a>
+                <a href="results.html?q=departments" class="pill-btn px-5 py-2.5 bg-white/20 hover:bg-white/30 dark:bg-gray-700/50 dark:hover:bg-gray-700/70 text-white rounded-full text-sm font-medium backdrop-blur-sm transition-all duration-300 hover:scale-105" role="button">
+                    🏛️ Departments
+                </a>
+            </nav>
+            
+            <!-- Alternative Page Link -->
+            <div class="mt-12 opacity-0" id="altLink">
+                <a href="index-white.html" class="text-gray-300 hover:text-white text-sm underline underline-offset-4 transition-colors">
+                    Prefer light background? Click here →
+                </a>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-black/30 backdrop-blur-sm py-4 text-center text-gray-300 text-sm">
+        <p>&copy; 2025 EduSearch Portal. All rights reserved.</p>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="scripts.js"></script>
+    <script>
+        // GSAP Animations for Hero Page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial page load animations
+            const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+            
+            tl.from('#logo', {
+                y: -50,
+                opacity: 0,
+                duration: 1
+            })
+            .from('#searchContainer', {
+                y: 30,
+                opacity: 0,
+                duration: 0.8,
+                scale: 0.95
+            }, '-=0.5')
+            .to('#searchHint', {
+                opacity: 1,
+                duration: 0.6
+            }, '-=0.3')
+            .from('#quickLinks a', {
+                y: 20,
+                opacity: 0,
+                duration: 0.5,
+                stagger: 0.1
+            }, '-=0.4')
+            .to('#altLink', {
+                opacity: 1,
+                duration: 0.5
+            }, '-=0.2');
+            
+            // Search input focus animation
+            const searchInput = document.getElementById('searchInput');
+            const searchContainer = document.getElementById('searchContainer');
+            
+            searchInput.addEventListener('focus', () => {
+                gsap.to(searchContainer, {
+                    scale: 1.02,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+            
+            searchInput.addEventListener('blur', () => {
+                gsap.to(searchContainer, {
+                    scale: 1,
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+            
+            // Quick links hover animation
+            document.querySelectorAll('#quickLinks a').forEach(link => {
+                link.addEventListener('mouseenter', () => {
+                    gsap.to(link, {
+                        y: -3,
+                        duration: 0.2,
+                        ease: 'power2.out'
+                    });
+                });
+                
+                link.addEventListener('mouseleave', () => {
+                    gsap.to(link, {
+                        y: 0,
+                        duration: 0.2,
+                        ease: 'power2.out'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

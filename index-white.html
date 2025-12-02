@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal Pencarian Sekolah - Tampilan bersih dengan background putih">
+    <title>School Search Portal - Clean View</title>
+    
+    <!-- Tailwind CSS via CDN with dark mode support -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            light: '#3b82f6',
+                            dark: '#60a5fa'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- GSAP Animation Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <style>
+        .search-input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+        }
+        
+        .dark .search-input:focus {
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.5);
+        }
+        
+        .suggestion-item.active {
+            background-color: #e5e7eb;
+        }
+        
+        .dark .suggestion-item.active {
+            background-color: #374151;
+        }
+        
+        .card-container {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-container:hover {
+            transform: translateY(-2px);
+        }
+        
+        .theme-toggle {
+            transition: transform 0.3s ease;
+        }
+        
+        .theme-toggle:hover {
+            transform: rotate(15deg);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .dark .gradient-bg {
+            background: linear-gradient(135deg, #1e3a8a 0%, #581c87 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 min-h-screen transition-colors duration-500">
+    <!-- 
+        TEST INSTRUCTIONS:
+        1. Type 'admission' in search bar and press Enter
+        2. Use arrow keys to navigate suggestions
+        3. Click theme toggle (sun/moon icon) to switch dark/light mode
+        4. Click on recent searches to search
+    -->
+    
+    <!-- Theme Toggle Button - Fixed Position -->
+    <button 
+        id="themeToggle" 
+        class="theme-toggle fixed top-4 right-4 z-50 p-3 rounded-full bg-white dark:bg-gray-800 shadow-lg hover:scale-110 transition-transform"
+        aria-label="Toggle dark/light mode"
+    >
+        <!-- Sun Icon (shown in dark mode) -->
+        <svg id="sunIcon" class="w-6 h-6 text-yellow-500 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+        </svg>
+        <!-- Moon Icon (shown in light mode) -->
+        <svg id="moonIcon" class="w-6 h-6 text-gray-700 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+        </svg>
+    </button>
+
+    <!-- Header with gradient -->
+    <header class="gradient-bg py-6 shadow-lg">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <a href="index.html" class="text-white text-2xl font-bold hover:opacity-90 transition-opacity">
+                🎓 EduSearch
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex items-center justify-center px-4 py-12">
+        <div class="w-full max-w-2xl">
+            
+            <!-- Main Search Card -->
+            <div class="card-container bg-white dark:bg-gray-800 rounded-3xl shadow-2xl p-8 md:p-12 mb-8" id="mainCard">
+                
+                <!-- Logo -->
+                <div class="text-center mb-8" id="logo">
+                    <h1 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-white mb-2">
+                        🎓 EduSearch
+                    </h1>
+                    <p class="text-gray-600 dark:text-gray-400">Portal Pencarian Sekolah</p>
+                </div>
+                
+                <!-- Search Form -->
+                <form id="searchForm" class="relative mb-8" role="search">
+                    <div class="relative" id="searchContainer">
+                        <label for="searchInput" class="sr-only">Cari informasi sekolah</label>
+                        <input 
+                            type="text" 
+                            id="searchInput"
+                            name="q"
+                            class="search-input w-full py-4 px-6 pr-14 text-lg md:text-xl rounded-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 border-2 border-gray-200 dark:border-gray-600 transition-all duration-300"
+                            placeholder="Cari informasi sekolah..."
+                            autocomplete="off"
+                            aria-label="Masukkan kata kunci pencarian"
+                        >
+                        <button 
+                            type="submit" 
+                            class="absolute right-2 top-1/2 -translate-y-1/2 p-3 bg-blue-500 hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700 text-white rounded-full transition-colors duration-300"
+                            aria-label="Cari"
+                        >
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <!-- Suggestions Dropdown -->
+                    <div 
+                        id="suggestions" 
+                        class="absolute w-full mt-2 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden z-10 hidden border border-gray-200 dark:border-gray-700"
+                        role="listbox"
+                        aria-label="Search suggestions"
+                    >
+                    </div>
+                </form>
+                
+                <!-- Search Hint -->
+                <p class="text-gray-500 dark:text-gray-400 text-sm text-center mb-8 opacity-0" id="searchHint">
+                    💡 Coba: <span class="font-medium text-blue-500">admission</span>, <span class="font-medium text-blue-500">timetable</span>, <span class="font-medium text-blue-500">principal contact</span>
+                </p>
+                
+                <!-- Quick Access Shortcuts -->
+                <nav class="flex flex-wrap justify-center gap-3" id="quickLinks" aria-label="Quick access links">
+                    <a href="results.html?q=staff%20directory" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-sm font-medium transition-all duration-300 hover:scale-105" role="button">
+                        👥 Staff Directory
+                    </a>
+                    <a href="results.html?q=contact" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-sm font-medium transition-all duration-300 hover:scale-105" role="button">
+                        📞 Contact
+                    </a>
+                    <a href="results.html?q=policies" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-sm font-medium transition-all duration-300 hover:scale-105" role="button">
+                        📋 Policies
+                    </a>
+                    <a href="results.html?q=calendar" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-sm font-medium transition-all duration-300 hover:scale-105" role="button">
+                        📅 Calendars
+                    </a>
+                    <a href="results.html?q=departments" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-300 rounded-full text-sm font-medium transition-all duration-300 hover:scale-105" role="button">
+                        🏛️ Departments
+                    </a>
+                </nav>
+            </div>
+            
+            <!-- Recent Searches Card -->
+            <div class="card-container bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-6 opacity-0" id="recentCard">
+                <h2 class="text-lg font-semibold text-gray-800 dark:text-white mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Recent Searches
+                </h2>
+                <div class="flex flex-wrap gap-2" id="recentSearches">
+                    <a href="results.html?q=admission" class="recent-item px-4 py-2 bg-blue-50 hover:bg-blue-100 dark:bg-blue-900/30 dark:hover:bg-blue-900/50 text-blue-600 dark:text-blue-400 rounded-full text-sm transition-all duration-300 hover:scale-105">
+                        admission
+                    </a>
+                    <a href="results.html?q=school%20calendar%202025" class="recent-item px-4 py-2 bg-green-50 hover:bg-green-100 dark:bg-green-900/30 dark:hover:bg-green-900/50 text-green-600 dark:text-green-400 rounded-full text-sm transition-all duration-300 hover:scale-105">
+                        school calendar 2025
+                    </a>
+                    <a href="results.html?q=principal%20contact" class="recent-item px-4 py-2 bg-purple-50 hover:bg-purple-100 dark:bg-purple-900/30 dark:hover:bg-purple-900/50 text-purple-600 dark:text-purple-400 rounded-full text-sm transition-all duration-300 hover:scale-105">
+                        principal contact
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Alternative Page Link -->
+            <div class="text-center mt-8 opacity-0" id="altLink">
+                <a href="index.html" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 text-sm underline underline-offset-4 transition-colors">
+                    ← Back to hero view
+                </a>
+            </div>
+        </div>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="py-6 text-center text-gray-500 dark:text-gray-400 text-sm">
+        <p>&copy; 2025 EduSearch Portal. All rights reserved.</p>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="scripts.js"></script>
+    <script>
+        // GSAP Animations for White Page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initial page load animations
+            const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+            
+            tl.from('#mainCard', {
+                y: 50,
+                opacity: 0,
+                duration: 0.8,
+                scale: 0.98
+            })
+            .from('#logo', {
+                y: -20,
+                opacity: 0,
+                duration: 0.6
+            }, '-=0.4')
+            .from('#searchContainer', {
+                y: 20,
+                opacity: 0,
+                duration: 0.6
+            }, '-=0.3')
+            .to('#searchHint', {
+                opacity: 1,
+                duration: 0.5
+            }, '-=0.2')
+            .from('#quickLinks a', {
+                y: 15,
+                opacity: 0,
+                duration: 0.4,
+                stagger: 0.08
+            }, '-=0.3')
+            .to('#recentCard', {
+                opacity: 1,
+                y: 0,
+                duration: 0.6
+            }, '-=0.2')
+            .from('.recent-item', {
+                scale: 0.9,
+                opacity: 0,
+                duration: 0.4,
+                stagger: 0.1
+            }, '-=0.3')
+            .to('#altLink', {
+                opacity: 1,
+                duration: 0.4
+            }, '-=0.2');
+            
+            // Search input focus animation
+            const searchInput = document.getElementById('searchInput');
+            const mainCard = document.getElementById('mainCard');
+            
+            searchInput.addEventListener('focus', () => {
+                gsap.to(mainCard, {
+                    boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.25)',
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+            
+            searchInput.addEventListener('blur', () => {
+                gsap.to(mainCard, {
+                    boxShadow: '0 20px 40px -12px rgba(0, 0, 0, 0.15)',
+                    duration: 0.3,
+                    ease: 'power2.out'
+                });
+            });
+            
+            // Quick links and recent items hover animation
+            document.querySelectorAll('#quickLinks a, .recent-item').forEach(item => {
+                item.addEventListener('mouseenter', () => {
+                    gsap.to(item, {
+                        y: -2,
+                        duration: 0.2,
+                        ease: 'power2.out'
+                    });
+                });
+                
+                item.addEventListener('mouseleave', () => {
+                    gsap.to(item, {
+                        y: 0,
+                        duration: 0.2,
+                        ease: 'power2.out'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
