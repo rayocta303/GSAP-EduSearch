@@ -4,133 +4,112 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Portal Pencarian Sekolah - Temukan informasi sekolah dengan cepat dan mudah">
-    <title>School Search Portal - Home</title>
+    <title>EduSearch - School Search Portal</title>
     
-    <!-- Tailwind CSS via CDN with dark mode support -->
+    <!-- Tailwind CSS via CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
-                    colors: {
-                        primary: {
-                            light: '#3b82f6',
-                            dark: '#60a5fa'
-                        }
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
                     }
                 }
             }
         }
     </script>
     
-    <!-- GSAP Animation Library -->
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     
     <!-- Custom Styles -->
-    <style>
-        .hero-bg {
-            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.6)), 
-                              url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1920&q=80');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-        }
-        
-        .dark .hero-bg {
-            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), 
-                              url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1920&q=80');
-        }
-        
-        .search-input:focus {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
-        }
-        
-        .dark .search-input:focus {
-            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.5);
-        }
-        
-        .suggestion-item.active {
-            background-color: #e5e7eb;
-        }
-        
-        .dark .suggestion-item.active {
-            background-color: #374151;
-        }
-        
-        .pill-btn {
-            transition: all 0.3s ease;
-        }
-        
-        .theme-toggle {
-            transition: transform 0.3s ease;
-        }
-        
-        .theme-toggle:hover {
-            transform: rotate(15deg);
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body class="bg-gray-50 dark:bg-gray-900 transition-colors duration-500">
-    <!-- 
-        TEST INSTRUCTIONS:
-        1. Type 'admission' in search bar and press Enter
-        2. Use arrow keys to navigate suggestions
-        3. Click theme toggle (sun/moon icon) to switch dark/light mode
-        4. Click quick access buttons to navigate
-    -->
+<body class="font-sans bg-gray-50 dark:bg-gray-900 transition-colors duration-500">
     
-    <!-- Theme Toggle Button - Fixed Position -->
+    <!-- Theme Toggle -->
     <button 
         id="themeToggle" 
-        class="theme-toggle fixed top-4 right-4 z-50 p-3 rounded-full bg-white/90 dark:bg-gray-800/90 shadow-lg backdrop-blur-sm hover:scale-110 transition-transform"
+        class="theme-toggle fixed top-3 right-3 md:top-4 md:right-4 z-50 p-2.5 md:p-3 rounded-full bg-white/90 dark:bg-gray-800/90 shadow-lg backdrop-blur-sm hover:scale-110 transition-transform"
         aria-label="Toggle dark/light mode"
     >
-        <!-- Sun Icon (shown in dark mode) -->
-        <svg id="sunIcon" class="w-6 h-6 text-yellow-500 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-        </svg>
-        <!-- Moon Icon (shown in light mode) -->
-        <svg id="moonIcon" class="w-6 h-6 text-gray-700 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-        </svg>
+        <i class="fas fa-sun w-5 h-5 md:w-6 md:h-6 text-yellow-500 hidden dark:block"></i>
+        <i class="fas fa-moon w-5 h-5 md:w-6 md:h-6 text-gray-700 block dark:hidden"></i>
     </button>
 
     <!-- Main Hero Section -->
-    <main class="hero-bg min-h-screen flex flex-col items-center justify-center px-4 py-8">
+    <main class="hero-bg min-h-screen flex flex-col items-center justify-center px-4 py-16 md:py-8">
         <div class="w-full max-w-2xl text-center">
             
             <!-- Logo -->
-            <header class="mb-8" id="logo">
-                <h1 class="text-4xl md:text-5xl font-bold text-white mb-2 tracking-tight">
-                    🎓 EduSearch
+            <header class="mb-6 md:mb-8" id="logo">
+                <div class="inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 bg-white/20 backdrop-blur-sm rounded-2xl mb-4">
+                    <i class="fas fa-graduation-cap text-3xl md:text-4xl text-white"></i>
+                </div>
+                <h1 class="text-3xl md:text-5xl font-bold text-white mb-2 tracking-tight">
+                    EduSearch
                 </h1>
-                <p class="text-gray-200 text-lg">Portal Pencarian Sekolah</p>
+                <p class="text-gray-200 text-base md:text-lg">Portal Pencarian Sekolah</p>
             </header>
             
             <!-- Search Form -->
-            <form id="searchForm" class="relative mb-6" role="search">
+            <form id="searchForm" class="relative mb-4 md:mb-6" role="search">
                 <div class="relative" id="searchContainer">
                     <label for="searchInput" class="sr-only">Cari informasi sekolah</label>
+                    
+                    <!-- Search Icon (Left) -->
+                    <div class="absolute left-4 md:left-5 top-1/2 -translate-y-1/2">
+                        <i class="fas fa-search text-gray-400 text-sm md:text-base"></i>
+                    </div>
+                    
                     <input 
                         type="text" 
                         id="searchInput"
                         name="q"
-                        class="search-input w-full py-4 px-6 pr-14 text-lg md:text-xl rounded-full bg-white dark:bg-gray-800 text-gray-800 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 shadow-2xl transition-all duration-300"
+                        class="search-input w-full py-3.5 md:py-4 pl-11 md:pl-14 pr-32 md:pr-44 text-base md:text-lg rounded-full bg-white dark:bg-gray-800 text-gray-800 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 shadow-2xl transition-all duration-300"
                         placeholder="Cari informasi sekolah..."
                         autocomplete="off"
                         aria-label="Masukkan kata kunci pencarian"
                     >
-                    <button 
-                        type="submit" 
-                        class="absolute right-2 top-1/2 -translate-y-1/2 p-3 bg-blue-500 hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700 text-white rounded-full transition-colors duration-300"
-                        aria-label="Cari"
-                    >
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                        </svg>
-                    </button>
+                    
+                    <!-- Search Icons (Right) -->
+                    <div class="search-icons absolute right-3 md:right-4 top-1/2 -translate-y-1/2 flex items-center gap-1 md:gap-2">
+                        <button 
+                            type="button" 
+                            id="voiceSearchBtn"
+                            class="search-icon-btn p-1.5 md:p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                            aria-label="Voice search"
+                        >
+                            <i class="fas fa-microphone text-gray-500 dark:text-gray-400 text-base md:text-lg"></i>
+                        </button>
+                        <button 
+                            type="button" 
+                            id="imageSearchBtn"
+                            class="search-icon-btn p-1.5 md:p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors"
+                            aria-label="Image search"
+                        >
+                            <i class="fas fa-camera text-gray-500 dark:text-gray-400 text-base md:text-lg"></i>
+                        </button>
+                        <button 
+                            type="button" 
+                            id="aiModeBtn"
+                            class="ai-mode-btn ml-1 flex items-center gap-1 md:gap-1.5 px-2.5 md:px-3 py-1.5 md:py-2 rounded-full text-xs md:text-sm font-medium border border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-400 hover:border-blue-500 hover:text-blue-500 transition-all"
+                            aria-label="Toggle AI mode"
+                        >
+                            <i class="fas fa-wand-magic-sparkles"></i>
+                            <span class="hidden sm:inline">AI Mode</span>
+                        </button>
+                    </div>
                 </div>
                 
                 <!-- Suggestions Dropdown -->
@@ -138,120 +117,117 @@
                     id="suggestions" 
                     class="absolute w-full mt-2 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl overflow-hidden z-10 hidden"
                     role="listbox"
-                    aria-label="Search suggestions"
                 >
                 </div>
             </form>
             
             <!-- Search Hint -->
-            <p class="text-gray-300 text-sm mb-8 opacity-0" id="searchHint">
-                💡 Coba: <span class="font-medium">admission</span>, <span class="font-medium">timetable</span>, <span class="font-medium">principal contact</span>
+            <p class="text-gray-300 text-xs md:text-sm mb-6 md:mb-8" id="searchHint">
+                <i class="fas fa-lightbulb mr-1"></i> Coba: <span class="font-medium">admission</span>, <span class="font-medium">timetable</span>, <span class="font-medium">principal contact</span>
             </p>
             
             <!-- Quick Access Shortcuts -->
-            <nav class="flex flex-wrap justify-center gap-3" id="quickLinks" aria-label="Quick access links">
-                <a href="results.html?q=staff%20directory" class="pill-btn px-5 py-2.5 bg-white/20 hover:bg-white/30 dark:bg-gray-700/50 dark:hover:bg-gray-700/70 text-white rounded-full text-sm font-medium backdrop-blur-sm transition-all duration-300 hover:scale-105" role="button">
-                    👥 Staff Directory
+            <nav class="flex flex-wrap justify-center gap-2 md:gap-3" id="quickLinks" aria-label="Quick access links">
+                <a href="results.html?q=staff%20directory" class="pill-btn flex items-center gap-1.5 md:gap-2 px-3 md:px-5 py-2 md:py-2.5 bg-white/20 hover:bg-white/30 dark:bg-gray-700/50 dark:hover:bg-gray-700/70 text-white rounded-full text-xs md:text-sm font-medium backdrop-blur-sm transition-all duration-300">
+                    <i class="fas fa-users"></i>
+                    <span>Staff Directory</span>
                 </a>
-                <a href="results.html?q=contact" class="pill-btn px-5 py-2.5 bg-white/20 hover:bg-white/30 dark:bg-gray-700/50 dark:hover:bg-gray-700/70 text-white rounded-full text-sm font-medium backdrop-blur-sm transition-all duration-300 hover:scale-105" role="button">
-                    📞 Contact
+                <a href="results.html?q=contact" class="pill-btn flex items-center gap-1.5 md:gap-2 px-3 md:px-5 py-2 md:py-2.5 bg-white/20 hover:bg-white/30 dark:bg-gray-700/50 dark:hover:bg-gray-700/70 text-white rounded-full text-xs md:text-sm font-medium backdrop-blur-sm transition-all duration-300">
+                    <i class="fas fa-phone"></i>
+                    <span>Contact</span>
                 </a>
-                <a href="results.html?q=policies" class="pill-btn px-5 py-2.5 bg-white/20 hover:bg-white/30 dark:bg-gray-700/50 dark:hover:bg-gray-700/70 text-white rounded-full text-sm font-medium backdrop-blur-sm transition-all duration-300 hover:scale-105" role="button">
-                    📋 Policies
+                <a href="results.html?q=policies" class="pill-btn flex items-center gap-1.5 md:gap-2 px-3 md:px-5 py-2 md:py-2.5 bg-white/20 hover:bg-white/30 dark:bg-gray-700/50 dark:hover:bg-gray-700/70 text-white rounded-full text-xs md:text-sm font-medium backdrop-blur-sm transition-all duration-300">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Policies</span>
                 </a>
-                <a href="results.html?q=calendar" class="pill-btn px-5 py-2.5 bg-white/20 hover:bg-white/30 dark:bg-gray-700/50 dark:hover:bg-gray-700/70 text-white rounded-full text-sm font-medium backdrop-blur-sm transition-all duration-300 hover:scale-105" role="button">
-                    📅 Calendars
+                <a href="results.html?q=calendar" class="pill-btn flex items-center gap-1.5 md:gap-2 px-3 md:px-5 py-2 md:py-2.5 bg-white/20 hover:bg-white/30 dark:bg-gray-700/50 dark:hover:bg-gray-700/70 text-white rounded-full text-xs md:text-sm font-medium backdrop-blur-sm transition-all duration-300">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Calendars</span>
                 </a>
-                <a href="results.html?q=departments" class="pill-btn px-5 py-2.5 bg-white/20 hover:bg-white/30 dark:bg-gray-700/50 dark:hover:bg-gray-700/70 text-white rounded-full text-sm font-medium backdrop-blur-sm transition-all duration-300 hover:scale-105" role="button">
-                    🏛️ Departments
+                <a href="results.html?q=departments" class="pill-btn flex items-center gap-1.5 md:gap-2 px-3 md:px-5 py-2 md:py-2.5 bg-white/20 hover:bg-white/30 dark:bg-gray-700/50 dark:hover:bg-gray-700/70 text-white rounded-full text-xs md:text-sm font-medium backdrop-blur-sm transition-all duration-300">
+                    <i class="fas fa-building"></i>
+                    <span>Departments</span>
                 </a>
             </nav>
             
-            <!-- Alternative Page Link -->
-            <div class="mt-12 opacity-0" id="altLink">
-                <a href="index-white.html" class="text-gray-300 hover:text-white text-sm underline underline-offset-4 transition-colors">
-                    Prefer light background? Click here →
-                </a>
+            <!-- Layout Switcher -->
+            <div class="mt-8 md:mt-12" id="altLink">
+                <p class="text-gray-300 text-xs md:text-sm mb-3">Try other layouts:</p>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <a href="index-white.html" class="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-gray-200 rounded-lg text-xs transition-colors">
+                        <i class="fas fa-square mr-1"></i> Clean
+                    </a>
+                    <a href="index-minimal.html" class="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-gray-200 rounded-lg text-xs transition-colors">
+                        <i class="fas fa-minus mr-1"></i> Minimal
+                    </a>
+                    <a href="index-sidebar.html" class="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-gray-200 rounded-lg text-xs transition-colors">
+                        <i class="fas fa-columns mr-1"></i> Sidebar
+                    </a>
+                    <a href="index-grid.html" class="px-3 py-1.5 bg-white/10 hover:bg-white/20 text-gray-200 rounded-lg text-xs transition-colors">
+                        <i class="fas fa-th mr-1"></i> Grid
+                    </a>
+                </div>
             </div>
         </div>
     </main>
     
     <!-- Footer -->
-    <footer class="bg-black/30 backdrop-blur-sm py-4 text-center text-gray-300 text-sm">
+    <footer class="bg-black/30 backdrop-blur-sm py-3 md:py-4 text-center text-gray-300 text-xs md:text-sm">
         <p>&copy; 2025 EduSearch Portal. All rights reserved.</p>
     </footer>
     
+    <!-- Voice Search Modal -->
+    <div id="voiceModal" class="voice-modal">
+        <div class="voice-modal-content bg-white dark:bg-gray-800 rounded-2xl p-6 md:p-8 max-w-sm w-11/12 text-center">
+            <div class="voice-icon-pulse inline-flex items-center justify-center w-20 h-20 md:w-24 md:h-24 bg-blue-100 dark:bg-blue-900/50 rounded-full mb-4">
+                <i class="fas fa-microphone text-3xl md:text-4xl text-blue-500"></i>
+            </div>
+            <h3 class="text-lg md:text-xl font-semibold text-gray-800 dark:text-white mb-2" id="voiceStatus">Tap to speak</h3>
+            <p class="text-gray-500 dark:text-gray-400 text-sm mb-4" id="voiceText">Say something like "admission requirements"</p>
+            <button onclick="closeVoiceSearch()" class="px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white transition-colors">
+                <i class="fas fa-times mr-1"></i> Cancel
+            </button>
+        </div>
+    </div>
+    
+    <!-- Image Search Modal -->
+    <div id="imageModal" class="image-modal">
+        <div class="image-modal-content bg-white dark:bg-gray-800 rounded-2xl p-5 md:p-6 max-w-md w-11/12">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-semibold text-gray-800 dark:text-white">Search by Image</h3>
+                <button onclick="closeImageSearch()" class="p-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="upload-area p-6 md:p-8 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl text-center cursor-pointer hover:border-blue-500 transition-colors" onclick="document.getElementById('imageInput').click()">
+                <i class="fas fa-cloud-upload-alt text-4xl md:text-5xl text-gray-400 mb-3"></i>
+                <p class="text-gray-600 dark:text-gray-400 text-sm md:text-base mb-2">Drag an image here or click to upload</p>
+                <p class="text-gray-400 dark:text-gray-500 text-xs">Supports: JPG, PNG, GIF</p>
+            </div>
+            <input type="file" id="imageInput" accept="image/*" class="hidden">
+            <div class="mt-4 text-center">
+                <span class="text-gray-400 text-sm">or paste image URL</span>
+            </div>
+        </div>
+    </div>
+    
     <!-- Scripts -->
-    <script src="scripts.js"></script>
+    <script src="assets/js/scripts.js"></script>
     <script>
-        // GSAP Animations for Hero Page
         document.addEventListener('DOMContentLoaded', () => {
-            // Initial page load animations
-            const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+            // GSAP animations for logo and search only (shortcuts use CSS animation)
+            gsap.from('#logo', { y: -50, opacity: 0, duration: 1, ease: 'power3.out' });
+            gsap.from('#searchContainer', { y: 30, opacity: 0, duration: 0.8, scale: 0.95, ease: 'power3.out', delay: 0.3 });
             
-            tl.from('#logo', {
-                y: -50,
-                opacity: 0,
-                duration: 1
-            })
-            .from('#searchContainer', {
-                y: 30,
-                opacity: 0,
-                duration: 0.8,
-                scale: 0.95
-            }, '-=0.5')
-            .to('#searchHint', {
-                opacity: 1,
-                duration: 0.6
-            }, '-=0.3')
-            .from('#quickLinks a', {
-                y: 20,
-                opacity: 0,
-                duration: 0.5,
-                stagger: 0.1
-            }, '-=0.4')
-            .to('#altLink', {
-                opacity: 1,
-                duration: 0.5
-            }, '-=0.2');
-            
-            // Search input focus animation
             const searchInput = document.getElementById('searchInput');
             const searchContainer = document.getElementById('searchContainer');
             
             searchInput.addEventListener('focus', () => {
-                gsap.to(searchContainer, {
-                    scale: 1.02,
-                    duration: 0.3,
-                    ease: 'power2.out'
-                });
+                gsap.to(searchContainer, { scale: 1.02, duration: 0.3, ease: 'power2.out' });
             });
             
             searchInput.addEventListener('blur', () => {
-                gsap.to(searchContainer, {
-                    scale: 1,
-                    duration: 0.3,
-                    ease: 'power2.out'
-                });
-            });
-            
-            // Quick links hover animation
-            document.querySelectorAll('#quickLinks a').forEach(link => {
-                link.addEventListener('mouseenter', () => {
-                    gsap.to(link, {
-                        y: -3,
-                        duration: 0.2,
-                        ease: 'power2.out'
-                    });
-                });
-                
-                link.addEventListener('mouseleave', () => {
-                    gsap.to(link, {
-                        y: 0,
-                        duration: 0.2,
-                        ease: 'power2.out'
-                    });
-                });
+                gsap.to(searchContainer, { scale: 1, duration: 0.3, ease: 'power2.out' });
             });
         });
     </script>

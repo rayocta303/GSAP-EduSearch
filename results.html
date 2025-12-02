@@ -6,374 +6,158 @@
     <meta name="description" content="Hasil pencarian - Portal Pencarian Sekolah">
     <title>Search Results - EduSearch</title>
     
-    <!-- Tailwind CSS via CDN with dark mode support -->
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        primary: {
-                            light: '#3b82f6',
-                            dark: '#60a5fa'
-                        }
-                    }
-                }
-            }
+            theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } }
         }
     </script>
     
-    <!-- GSAP Animation Library -->
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- GSAP -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     
     <!-- Custom Styles -->
-    <style>
-        .search-input:focus {
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
-        }
-        
-        .dark .search-input:focus {
-            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.5);
-        }
-        
-        .suggestion-item.active {
-            background-color: #e5e7eb;
-        }
-        
-        .dark .suggestion-item.active {
-            background-color: #374151;
-        }
-        
-        .result-item {
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        
-        .result-item:hover {
-            transform: translateX(4px);
-        }
-        
-        .theme-toggle {
-            transition: transform 0.3s ease;
-        }
-        
-        .theme-toggle:hover {
-            transform: rotate(15deg);
-        }
-        
-        mark {
-            background-color: #fef08a;
-            padding: 0 2px;
-            border-radius: 2px;
-        }
-        
-        .dark mark {
-            background-color: #854d0e;
-            color: #fef9c3;
-        }
-    </style>
+    <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body class="bg-gray-50 dark:bg-gray-900 min-h-screen transition-colors duration-500">
-    <!-- 
-        TEST INSTRUCTIONS:
-        1. Access this page with ?q=admission to see search results
-        2. The keyword will be highlighted in snippets
-        3. Click theme toggle to switch dark/light mode
-        4. Try different search queries
-    -->
+<body class="font-sans bg-gray-50 dark:bg-gray-900 min-h-screen transition-colors duration-500">
     
-    <!-- Theme Toggle Button - Fixed Position -->
-    <button 
-        id="themeToggle" 
-        class="theme-toggle fixed top-4 right-4 z-50 p-3 rounded-full bg-white dark:bg-gray-800 shadow-lg hover:scale-110 transition-transform"
-        aria-label="Toggle dark/light mode"
-    >
-        <!-- Sun Icon (shown in dark mode) -->
-        <svg id="sunIcon" class="w-6 h-6 text-yellow-500 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-        </svg>
-        <!-- Moon Icon (shown in light mode) -->
-        <svg id="moonIcon" class="w-6 h-6 text-gray-700 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
-        </svg>
-    </button>
-
     <!-- Header -->
     <header class="bg-white dark:bg-gray-800 shadow-md sticky top-0 z-40 transition-colors duration-300" id="header">
-        <div class="max-w-5xl mx-auto px-4 py-4">
-            <div class="flex items-center gap-4 md:gap-8">
+        <div class="max-w-5xl mx-auto px-4 py-3 md:py-4">
+            <div class="flex items-center gap-3 md:gap-6">
                 <!-- Logo -->
-                <a href="index.html" class="text-xl md:text-2xl font-bold text-gray-800 dark:text-white hover:opacity-80 transition-opacity flex-shrink-0">
-                    🎓 EduSearch
+                <a href="index.html" class="flex items-center gap-2 text-lg md:text-xl font-bold text-gray-800 dark:text-white hover:opacity-80 transition-opacity flex-shrink-0">
+                    <i class="fas fa-graduation-cap text-blue-500"></i>
+                    <span class="hidden sm:inline">EduSearch</span>
                 </a>
                 
                 <!-- Search Form -->
                 <form id="searchForm" class="flex-1 relative" role="search">
                     <div class="relative" id="searchContainer">
-                        <label for="searchInput" class="sr-only">Cari informasi sekolah</label>
+                        <label for="searchInput" class="sr-only">Search</label>
                         <input 
                             type="text" 
                             id="searchInput"
                             name="q"
-                            class="search-input w-full py-3 px-5 pr-12 text-base rounded-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 transition-all duration-300"
-                            placeholder="Cari informasi sekolah..."
+                            class="search-input w-full py-2.5 md:py-3 pl-4 md:pl-5 pr-28 md:pr-36 text-sm md:text-base rounded-full bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-white placeholder-gray-500"
+                            placeholder="Search..."
                             autocomplete="off"
-                            aria-label="Masukkan kata kunci pencarian"
                         >
-                        <button 
-                            type="submit" 
-                            class="absolute right-1 top-1/2 -translate-y-1/2 p-2.5 bg-blue-500 hover:bg-blue-600 dark:bg-blue-600 dark:hover:bg-blue-700 text-white rounded-full transition-colors duration-300"
-                            aria-label="Cari"
-                        >
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                            </svg>
+                        
+                        <!-- Search Icons -->
+                        <div class="absolute right-10 md:right-12 top-1/2 -translate-y-1/2 flex items-center gap-0.5 md:gap-1">
+                            <button type="button" id="voiceSearchBtn" class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                                <i class="fas fa-microphone text-xs md:text-sm"></i>
+                            </button>
+                            <button type="button" id="imageSearchBtn" class="p-1.5 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                                <i class="fas fa-camera text-xs md:text-sm"></i>
+                            </button>
+                            <button type="button" id="aiModeBtn" class="ai-mode-btn px-1.5 md:px-2 py-0.5 md:py-1 text-xs">
+                                <i class="fas fa-wand-magic-sparkles"></i>
+                            </button>
+                        </div>
+                        
+                        <button type="submit" class="absolute right-1 top-1/2 -translate-y-1/2 p-2 md:p-2.5 bg-blue-500 hover:bg-blue-600 text-white rounded-full transition-colors">
+                            <i class="fas fa-search text-xs md:text-sm"></i>
                         </button>
                     </div>
                     
-                    <!-- Suggestions Dropdown -->
-                    <div 
-                        id="suggestions" 
-                        class="absolute w-full mt-2 bg-white dark:bg-gray-800 rounded-xl shadow-2xl overflow-hidden z-10 hidden border border-gray-200 dark:border-gray-700"
-                        role="listbox"
-                        aria-label="Search suggestions"
-                    >
-                    </div>
+                    <!-- Suggestions -->
+                    <div id="suggestions" class="absolute w-full mt-2 bg-white dark:bg-gray-800 rounded-xl shadow-2xl overflow-hidden z-10 hidden border border-gray-200 dark:border-gray-700"></div>
                 </form>
+                
+                <!-- Theme Toggle -->
+                <button id="themeToggle" class="theme-toggle p-2 md:p-2.5 rounded-full bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors flex-shrink-0">
+                    <i class="fas fa-sun text-yellow-500 hidden dark:block text-sm md:text-base"></i>
+                    <i class="fas fa-moon text-gray-600 block dark:hidden text-sm md:text-base"></i>
+                </button>
             </div>
         </div>
     </header>
 
     <!-- Main Content -->
-    <main class="max-w-5xl mx-auto px-4 py-8">
-        <!-- Search Results Header -->
-        <div class="mb-6" id="resultsHeader">
-            <p class="text-gray-600 dark:text-gray-400 text-sm" id="resultsInfo">
-                <!-- Populated by JavaScript -->
-            </p>
+    <main class="max-w-5xl mx-auto px-4 py-4 md:py-8">
+        <!-- Results Header -->
+        <div class="mb-4 md:mb-6" id="resultsHeader">
+            <p class="text-gray-600 dark:text-gray-400 text-xs md:text-sm" id="resultsInfo"></p>
         </div>
         
-        <!-- Search Results List -->
-        <div id="resultsContainer" class="space-y-6">
-            <!-- Results will be populated by JavaScript -->
-        </div>
+        <!-- Results List -->
+        <div id="resultsContainer" class="space-y-4 md:space-y-6"></div>
         
         <!-- Pagination -->
-        <nav class="mt-10 flex justify-center items-center gap-2" id="pagination" aria-label="Pagination">
-            <a href="#" class="pagination-btn px-4 py-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-300">
-                ← Prev
-            </a>
-            <a href="#" class="pagination-btn px-4 py-2 bg-blue-500 text-white rounded-lg font-medium">
-                1
-            </a>
-            <a href="#" class="pagination-btn px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-300">
-                2
-            </a>
-            <a href="#" class="pagination-btn px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-300">
-                3
-            </a>
-            <span class="px-2 text-gray-400">...</span>
-            <a href="#" class="pagination-btn px-4 py-2 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-300">
-                10
-            </a>
-            <a href="#" class="pagination-btn px-4 py-2 text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-all duration-300">
-                Next →
-            </a>
-        </nav>
+        <nav class="mt-6 md:mt-10 flex justify-center items-center gap-1 md:gap-2 flex-wrap" id="pagination" aria-label="Pagination"></nav>
     </main>
     
     <!-- Footer -->
-    <footer class="py-8 text-center text-gray-500 dark:text-gray-400 text-sm border-t border-gray-200 dark:border-gray-800 mt-12">
+    <footer class="py-6 md:py-8 text-center text-gray-500 dark:text-gray-400 text-xs md:text-sm border-t border-gray-200 dark:border-gray-800 mt-8 md:mt-12">
         <p>&copy; 2025 EduSearch Portal. All rights reserved.</p>
-        <div class="mt-2 space-x-4">
-            <a href="index.html" class="hover:text-blue-500 transition-colors">Home</a>
+        <div class="mt-2 space-x-3 md:space-x-4">
+            <a href="index.html" class="hover:text-blue-500 transition-colors">
+                <i class="fas fa-home mr-1"></i> Home
+            </a>
             <a href="index-white.html" class="hover:text-blue-500 transition-colors">Clean View</a>
+            <a href="index-minimal.html" class="hover:text-blue-500 transition-colors">Minimal</a>
         </div>
     </footer>
     
+    <!-- Voice Modal -->
+    <div id="voiceModal" class="voice-modal">
+        <div class="voice-modal-content bg-white dark:bg-gray-800 rounded-2xl p-6 md:p-8 max-w-sm w-11/12 text-center">
+            <div class="voice-icon-pulse inline-flex items-center justify-center w-16 h-16 md:w-20 md:h-20 bg-blue-100 dark:bg-blue-900/50 rounded-full mb-4">
+                <i class="fas fa-microphone text-2xl md:text-3xl text-blue-500"></i>
+            </div>
+            <h3 class="text-base md:text-lg font-semibold text-gray-800 dark:text-white mb-2" id="voiceStatus">Listening...</h3>
+            <p class="text-gray-500 text-xs md:text-sm mb-4" id="voiceText"></p>
+            <button onclick="closeVoiceSearch()" class="text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 text-sm">
+                <i class="fas fa-times mr-1"></i> Cancel
+            </button>
+        </div>
+    </div>
+    
+    <!-- Image Modal -->
+    <div id="imageModal" class="image-modal">
+        <div class="image-modal-content bg-white dark:bg-gray-800 rounded-2xl p-4 md:p-6 max-w-md w-11/12">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-base md:text-lg font-semibold text-gray-800 dark:text-white">
+                    <i class="fas fa-camera mr-2 text-blue-500"></i>
+                    Search by Image
+                </h3>
+                <button onclick="closeImageSearch()" class="p-2 text-gray-500 hover:text-gray-700 dark:hover:text-gray-300">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="upload-area p-6 md:p-8 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-xl text-center cursor-pointer hover:border-blue-500 transition-colors" onclick="document.getElementById('imageInput').click()">
+                <i class="fas fa-cloud-upload-alt text-3xl md:text-4xl text-gray-400 mb-3"></i>
+                <p class="text-gray-600 dark:text-gray-400 text-xs md:text-sm mb-2">Drag an image here or click to upload</p>
+                <p class="text-gray-400 dark:text-gray-500 text-xs">Supports: JPG, PNG, GIF</p>
+            </div>
+            <input type="file" id="imageInput" accept="image/*" class="hidden">
+        </div>
+    </div>
+    
     <!-- Scripts -->
-    <script src="scripts.js"></script>
+    <script src="assets/js/scripts.js"></script>
     <script>
-        // Sample search results data
-        const searchResults = [
-            {
-                title: "School Calendar 2025 - Important Dates & Events",
-                url: "www.edusearch.edu/calendar/2025",
-                snippet: "View our comprehensive school calendar for 2025. Includes admission deadlines, exam schedules, holidays, parent-teacher meetings, and special events throughout the academic year."
-            },
-            {
-                title: "Admissions - How to Apply | EduSearch Portal",
-                url: "www.edusearch.edu/admissions/apply",
-                snippet: "Complete guide to admission process. Learn about requirements, important documents, admission fees, interview process, and key dates for new student enrollment."
-            },
-            {
-                title: "Staff Directory - Meet Our Teachers & Faculty",
-                url: "www.edusearch.edu/staff-directory",
-                snippet: "Browse our complete staff directory. Find contact information for teachers, department heads, administrative staff, counselors, and school leadership team."
-            },
-            {
-                title: "Academic Policies & Student Handbook",
-                url: "www.edusearch.edu/policies/academic",
-                snippet: "Access our academic policies including grading system, attendance requirements, examination rules, academic integrity policies, and student code of conduct."
-            },
-            {
-                title: "Contact Principal - Office Hours & Email",
-                url: "www.edusearch.edu/contact/principal",
-                snippet: "Get in touch with our Principal. Office hours: Monday-Friday 8AM-4PM. Schedule appointments, submit inquiries, or contact for urgent matters."
-            },
-            {
-                title: "Departments - Science, Arts, Sports & More",
-                url: "www.edusearch.edu/departments",
-                snippet: "Explore our academic departments including Science, Mathematics, Languages, Arts, Physical Education, and extracurricular activities. Each department overview with faculty contacts."
-            }
-        ];
-        
-        // Render search results with GSAP animation
-        function renderResults() {
-            const query = getQueryParam('q');
-            const container = document.getElementById('resultsContainer');
-            const resultsInfo = document.getElementById('resultsInfo');
-            const searchInput = document.getElementById('searchInput');
-            
-            if (query) {
-                // Set search input value
-                searchInput.value = query;
-                
-                // Update results info
-                resultsInfo.innerHTML = `Showing <strong>6</strong> results for "<strong class="text-blue-500 dark:text-blue-400">${escapeHtml(query)}</strong>" (0.42 seconds)`;
-                
-                // Render results
-                container.innerHTML = searchResults.map((result, index) => `
-                    <article class="result-item bg-white dark:bg-gray-800 rounded-xl p-5 shadow-sm hover:shadow-md transition-all duration-300 opacity-0" data-index="${index}">
-                        <div class="mb-1">
-                            <span class="text-xs text-green-600 dark:text-green-400 font-mono">${result.url}</span>
-                        </div>
-                        <h2 class="mb-2">
-                            <a href="#" class="text-lg md:text-xl text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 hover:underline font-medium transition-colors">
-                                ${escapeHtml(result.title)}
-                            </a>
-                        </h2>
-                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-                            ${highlightKeyword(result.snippet, query)}
-                        </p>
-                    </article>
-                `).join('');
-                
-                // GSAP animation for results
-                gsap.to('.result-item', {
-                    opacity: 1,
-                    y: 0,
-                    duration: 0.5,
-                    stagger: 0.1,
-                    ease: 'power3.out',
-                    delay: 0.2
-                });
-                
-                // Set initial state for animation
-                gsap.set('.result-item', { y: 20 });
-                
-            } else {
-                resultsInfo.innerHTML = 'Please enter a search query to see results.';
-                container.innerHTML = `
-                    <div class="text-center py-12">
-                        <div class="text-6xl mb-4">🔍</div>
-                        <h2 class="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">No Search Query</h2>
-                        <p class="text-gray-500 dark:text-gray-400">Enter a keyword in the search bar above to find results.</p>
-                        <a href="index.html" class="inline-block mt-4 px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-full transition-colors">
-                            Go to Home
-                        </a>
-                    </div>
-                `;
-            }
-        }
-        
-        // Helper function to get URL parameters
-        function getQueryParam(param) {
-            const urlParams = new URLSearchParams(window.location.search);
-            return urlParams.get(param);
-        }
-        
-        // Helper function to escape HTML
-        function escapeHtml(text) {
-            const div = document.createElement('div');
-            div.textContent = text;
-            return div.innerHTML;
-        }
-        
-        // Helper function to highlight keywords
-        function highlightKeyword(text, keyword) {
-            if (!keyword) return escapeHtml(text);
-            
-            const escapedKeyword = keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-            const regex = new RegExp(`(${escapedKeyword})`, 'gi');
-            
-            return escapeHtml(text).replace(regex, '<mark>$1</mark>');
-        }
-        
-        // GSAP Animations for Results Page
         document.addEventListener('DOMContentLoaded', () => {
             // Initial animations
-            const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+            gsap.from('#header', { y: -20, opacity: 0, duration: 0.5 });
+            gsap.from('#resultsHeader', { y: 10, opacity: 0, duration: 0.4, delay: 0.2 });
             
-            tl.from('#header', {
-                y: -20,
-                opacity: 0,
-                duration: 0.5
-            })
-            .from('#resultsHeader', {
-                y: 10,
-                opacity: 0,
-                duration: 0.4
-            }, '-=0.2')
-            .from('#pagination', {
-                y: 20,
-                opacity: 0,
-                duration: 0.5
-            }, '+=0.5');
-            
-            // Render results after initial animation
-            renderResults();
-            
-            // Pagination hover animation
-            document.querySelectorAll('.pagination-btn').forEach(btn => {
-                btn.addEventListener('mouseenter', () => {
-                    gsap.to(btn, {
-                        scale: 1.05,
-                        duration: 0.2,
-                        ease: 'power2.out'
-                    });
-                });
-                
-                btn.addEventListener('mouseleave', () => {
-                    gsap.to(btn, {
-                        scale: 1,
-                        duration: 0.2,
-                        ease: 'power2.out'
-                    });
-                });
-            });
-            
-            // Result items hover animation
-            document.addEventListener('mouseenter', (e) => {
-                if (e.target.closest('.result-item')) {
-                    const item = e.target.closest('.result-item');
-                    gsap.to(item, {
-                        boxShadow: '0 10px 25px -5px rgba(0, 0, 0, 0.1)',
-                        duration: 0.3
-                    });
-                }
-            }, true);
-            
-            document.addEventListener('mouseleave', (e) => {
-                if (e.target.closest('.result-item')) {
-                    const item = e.target.closest('.result-item');
-                    gsap.to(item, {
-                        boxShadow: '0 1px 3px 0 rgba(0, 0, 0, 0.1)',
-                        duration: 0.3
-                    });
-                }
-            }, true);
+            // Render results after data loads
+            setTimeout(() => {
+                renderResults();
+            }, 100);
         });
     </script>
 </body>
